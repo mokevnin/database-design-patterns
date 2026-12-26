@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
 import { siteNameOf } from './src/book/files.ts';
-import { bookSite } from './src/book/integration.ts';
+import { bookSite, sitemapAlias } from './src/book/integration.ts';
 import { bookHast, bookMdast } from './src/book/markdown.ts';
 import {
   BASE,
@@ -73,6 +73,7 @@ export default defineConfig({
       markdown: { processedDirs: ['./book'] },
       routeMiddleware: './src/routeData.ts'
     }),
-    sitemap({ serialize: sitemapItem })
+    sitemap({ serialize: sitemapItem }),
+    sitemapAlias()
   ]
 });

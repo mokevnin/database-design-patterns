@@ -4,23 +4,32 @@
   "private": true,
   "description": "Database design patterns (ru/en/es), in the spirit of the Gang of Four",
   "license": "CC-BY-SA-4.0",
+  "type": "module",
   "scripts": {
-    "start": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "test": "node --test tests/",
-    "deps:update": "ncu --deep -u && pnpm update --recursive --latest"
+    "deps:update": "ncu --deep -u && pnpm update --recursive --latest",
+    "typecheck": "astro sync && tsc --noEmit"
   },
   "devDependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.4",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@mokevnin/vitepress-mermaid": "github:mokevnin/vitepress-mermaid#semver:^v0.1.0",
-    "mermaid": "^12.4.1",
+    "@mdit-vue/shared": "^4.0.0",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.3",
+    "domhandler": "^6.0.1",
+    "htmlparser2": "^12.0.0",
+    "mermaid": "^13.0.0",
     "npm-check-updates": "^23.1.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "syncpack": "^15.5.0",
-    "vitepress": "^2.0.0-alpha.21"
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.18.0"
 }

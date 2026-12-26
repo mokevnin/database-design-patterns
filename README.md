@@ -1,6 +1,6 @@
 # Database Design Patterns
 
-A catalog of **database design patterns** in the spirit of the "Gang of Four" (GoF): relational schemas for application databases, with PostgreSQL as the reference engine. Document, key-value and analytics modeling are separate books. It is a book built from markdown with [VitePress](https://vitepress.dev/).
+A catalog of **database design patterns** in the spirit of the "Gang of Four" (GoF): relational schemas for application databases, with PostgreSQL as the reference engine. Document, key-value and analytics modeling are separate books. It is a book built from markdown with [Astro Starlight](https://starlight.astro.build/).
 
 📖 **Online:** <https://mokevnin.github.io/database-design-patterns/>
 
@@ -9,8 +9,9 @@ A catalog of **database design patterns** in the spirit of the "Gang of Four" (G
 ## Repository layout
 
 ```text
-.vitepress/           — site config: locales, sidebars, Mermaid rendering, SEO tags
-book/                 — the book sources (VitePress srcDir)
+astro.config.ts       — site config: locales, sidebar, links in the header
+src/                  — site code: chapter loader, sidebar, SEO, styles and Mermaid palette
+book/                 — the book: plain Markdown and its assets
   README.md           — language chooser at the site root
   <locale>/
     SUMMARY.md        — table of contents: groups = headings, patterns = links
@@ -28,7 +29,7 @@ One pattern = a file `book/<locale>/<slug>.md`. The file name (`<slug>`) is the 
 
 ```sh
 mise run setup    # locked toolchain, workspace dependencies and git hooks
-mise run serve    # local preview (VitePress dev server)
+mise run serve    # local preview (Astro dev server)
 mise run check    # the same quality gates as CI
 mise run build    # static build into ./dist
 mise run preview  # serve ./dist as it is deployed

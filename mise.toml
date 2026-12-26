@@ -37,7 +37,7 @@ run = [
 ]
 
 [tasks.serve]
-description = "Local preview (VitePress dev server)"
+description = "Local preview (Astro dev server)"
 run = "pnpm start"
 
 [tasks.build]
@@ -66,4 +66,4 @@ run = ["mise upgrade --bump --no-global --no-prune", "pnpm deps:update", "mise l
 
 [tasks.clean]
 description = "Remove build output and installed deps"
-run = "rm -rf dist node_modules"
+run = "rm -rf dist .astro node_modules"

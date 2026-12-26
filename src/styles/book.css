@@ -1,0 +1,99 @@
+/* The book has long chapters of short sections: smaller headings, a rule between. */
+:root {
+  --sl-content-width: 44rem;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.1rem;
+}
+
+mermaid-diagram {
+  display: block;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+mermaid-diagram[data-mermaid-error] {
+  color: var(--sl-color-red);
+  font-family: var(--sl-font-mono);
+  text-align: start;
+  white-space: pre;
+}
+
+/*
+ * Mermaid has no config key for custom CSS, so what the palette in
+ * book/mermaid.*.json cannot express lives here, for both modes.
+ */
+mermaid-diagram {
+  --diagram-main: #4a6fa5;
+  --diagram-accent-fill: #f6f1e7;
+  --diagram-accent-stroke: #a5764a;
+  --diagram-warn-fill: #f9eded;
+  --diagram-warn-stroke: #a54a4a;
+  --diagram-muted-fill: #f4f5f6;
+  --diagram-muted-stroke: #5b6b7c;
+}
+
+:root[data-theme='dark'] mermaid-diagram {
+  --diagram-main: #7fa2d6;
+  --diagram-accent-fill: #3a3124;
+  --diagram-accent-stroke: #d4a574;
+  --diagram-warn-fill: #3d2627;
+  --diagram-warn-stroke: #d98080;
+  --diagram-muted-fill: #2a2e36;
+  --diagram-muted-stroke: #8b99aa;
+}
+
+mermaid-diagram .node.accent {
+  --node-fill: var(--diagram-accent-fill);
+  --node-stroke: var(--diagram-accent-stroke);
+}
+
+mermaid-diagram .node.warn {
+  --node-fill: var(--diagram-warn-fill);
+  --node-stroke: var(--diagram-warn-stroke);
+}
+
+mermaid-diagram .node.muted {
+  --node-fill: var(--diagram-muted-fill);
+  --node-stroke: var(--diagram-muted-stroke);
+}
+
+/* Shapes drawn without a fill or a stroke, such as a table's grid, stay so. */
+mermaid-diagram .node:is(.accent, .warn, .muted) :is(rect, polygon, path):not([fill='none']) {
+  fill: var(--node-fill);
+}
+
+mermaid-diagram .node:is(.accent, .warn, .muted) :is(rect, polygon, path):not([stroke='none']) {
+  stroke: var(--node-stroke);
+}
+
+mermaid-diagram .cluster rect {
+  stroke: var(--diagram-muted-stroke);
+  stroke-dasharray: 6 4;
+}
+
+mermaid-diagram .cluster-label {
+  fill: var(--diagram-muted-stroke);
+}
+
+/* A bordered edge label reads as one more node. */
+mermaid-diagram .edgeLabel rect {
+  stroke: none;
+}
+
+/* One color for every sankey node: the default palette suggests categories. */
+mermaid-diagram .mermaid-sankey .node rect {
+  fill: var(--diagram-main);
+}
+
+/* Mermaid sets multiply inline, which hides the flows on a dark page. */
+:root[data-theme='dark'] mermaid-diagram .mermaid-sankey .link {
+  mix-blend-mode: normal !important;
+}

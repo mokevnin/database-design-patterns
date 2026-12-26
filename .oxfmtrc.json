@@ -5,6 +5,7 @@
   "ignorePatterns": [
     ".agents/skills/**",
     ".claude/skills/**",
+    ".astro/**",
     "dist/**",
     "pnpm-lock.yaml",
     "skills-lock.json"

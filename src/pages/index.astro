@@ -1,0 +1,17 @@
+---
+// The language picker. Its text is book/README.md, as on GitHub.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+import { compiledContent, Content } from '../../book/README.md';
+import source from '../../book/README.md?raw';
+import { titleOf } from '../book/loader.ts';
+import { describe } from '../book/seo.ts';
+import { BOOK_TITLE } from '../book/site.ts';
+
+const title = titleOf(source) ?? BOOK_TITLE;
+const description = describe(await compiledContent());
+---
+
+<StarlightPage frontmatter={{ title, description, pagefind: false, tableOfContents: false }} hasSidebar={false}>
+  <Content />
+</StarlightPage>
